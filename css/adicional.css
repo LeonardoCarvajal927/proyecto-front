@@ -1,0 +1,48 @@
+.boton-enlace {
+    background: transparent !important;
+    color: #c2185b !important;
+    padding: 10px !important;
+    margin-top: 10px !important;
+    text-decoration: underline;
+}
+.error-campo {
+    color: #b42318;
+    font-size: 13px;
+    margin: 4px 0;
+    min-height: 16px;
+}
+#mensaje-exito { color: #176939; font-size: 14px; }
+.mensaje-general { min-height: 20px; color: #a6203b; margin: 10px 0; }
+.panel-formulario {
+    padding: 22px;
+    margin: 18px 0;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #fff9fb;
+}
+.panel-formulario h2 { font-size: 21px; margin-top: 0; }
+.grupo-campos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.campo label { display: block; font-weight: bold; margin-bottom: 8px; }
+.campo input, #stock-parcial {
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 11px;
+}
+.acciones-formulario { display: flex; gap: 10px; margin-top: 16px; }
+.acciones-formulario button { border: none; cursor: pointer; }
+.boton-nuevo { border: 0; cursor: pointer; font-size: 14px; white-space: nowrap; }
+.boton-secundario { padding: 12px 16px; border: 1px solid #ddd; background: #f3f4f6; border-radius: 5px; cursor: pointer; }
+.boton-accion { border: 0; padding: 8px 10px; border-radius: 5px; cursor: pointer; margin: 2px; }
+.boton-actualizar { color: #205ea3; background: #e3ecff; }
+.celda-acciones { min-width: 230px; }
+#cancelar-eliminar { border: 1px solid #ddd; padding: 10px 16px; border-radius: 5px; cursor: pointer; }
+#confirmar-eliminar { border: 0; background: #c62858; color: white; padding: 10px 16px; border-radius: 5px; cursor: pointer; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+    .grupo-campos { grid-template-columns: 1fr; }
+    .opciones-inventario { flex-wrap: wrap; }
+    .panel-principal { display: block; }
+    .menu-lateral { width: auto; }
+}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperMercado Plus - Inventario</title>
+    <link rel="stylesheet" href="css/inventario.css">
+    <link rel="stylesheet" href="css/adicional.css">
+</head>
+<body>
+    <div class="panel-principal">
+        <nav class="menu-lateral">
+            <h2>SuperMercado <span>PLUS</span></h2>
+            <a href="app.html" class="activo">Inventario</a>
+            <a href="#" id="cerrar-sesion" class="cerrar-sesion">Cerrar sesión</a>
+        </nav>
+        <main class="contenido-principal">
+            <div class="encabezado">
+                <p>SuperMercado Plus / Inventario</p>
+                <p class="usuario" id="estado-usuario">Sesión iniciada</p>
+            </div>
+            <h1>Inventario - Lista de productos</h1>
+            <p>Consultar, buscar, registrar, editar y eliminar productos conectados a MySQL.</p>
+            <p id="mensaje-general" class="mensaje-general" role="status"></p>
+            <div class="opciones-inventario">
+                <div class="buscador">
+                    <label for="buscar">Buscar productos</label>
+                    <input type="text" id="buscar" placeholder="Nombre o ID del producto">
+                </div>
+                <button type="button" id="boton-nuevo" class="boton-nuevo">+ Nuevo producto</button>
+                <button type="button" id="boton-recargar" class="boton-secundario">Actualizar lista</button>
+            </div>
+            <section id="seccion-formulario" class="panel-formulario" hidden>
+                <h2 id="titulo-producto">Registrar producto</h2>
+                <form id="formulario-producto" novalidate>
+                    <div class="grupo-campos">
+                        <div class="campo">
+                            <label for="nombre">Nombre *</label>
+                            <input id="nombre" type="text" placeholder="Ej. Arroz 1 kg">
+                            <p class="error-campo" id="error-nombre"></p>
+                        </div>
+                        <div class="campo">
+                            <label for="precio">Precio *</label>
+                            <input id="precio" type="number" min="0" step="0.01" placeholder="Ej. 4500">
+                            <p class="error-campo" id="error-precio"></p>
+                        </div>
+                        <div class="campo">
+                            <label for="stock">Stock *</label>
+                            <input id="stock" type="number" min="0" step="1" placeholder="Ej. 25">
+                            <p class="error-campo" id="error-stock"></p>
+                        </div>
+                    </div>
+                    <p class="mensaje-general" id="mensaje-formulario" role="alert"></p>
+                    <div class="acciones-formulario">
+                        <button type="submit" id="guardar-producto" class="boton-nuevo">Guardar producto</button>
+                        <button type="button" id="cancelar-producto" class="boton-secundario">Cancelar</button>
+                    </div>
+                </form>
+            </section>
+            <section id="seccion-stock" class="panel-formulario" hidden>
+                <h2>Actualizar solo el stock (PATCH)</h2>
+                <form id="formulario-stock" novalidate>
+                    <label for="stock-parcial">Nuevo stock</label>
+                    <input type="number" id="stock-parcial" min="0" step="1">
+                    <p id="error-stock-parcial" class="error-campo"></p>
+                    <div class="acciones-formulario">
+                        <button type="submit" class="boton-nuevo">Actualizar stock</button>
+                        <button type="button" id="cancelar-stock" class="boton-secundario">Cancelar</button>
+                    </div>
+                </form>
+            </section>
+            <div class="contenedor-tabla">
+                <table id="tabla-productos">
+                    <thead>
+                        <tr><th>ID</th><th>Producto</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody id="cuerpo-productos"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <div id="ventana-eliminar" class="fondo-ventana">
+        <div class="cuadro-eliminar">
+            <h2>¿Eliminar producto?</h2>
+            <p id="texto-eliminar">¿Estás seguro?</p>
+            <p>Esta acción no se puede deshacer. Solo un administrador puede realizarla.</p>
+            <div class="botones-confirmacion">
+                <button type="button" id="cancelar-eliminar">Cancelar</button>
+                <button type="button" id="confirmar-eliminar">Sí, eliminar</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/services/productos.service.js"></script>
+    <script src="js/pages/app.js"></script>
+</body>
+</html>

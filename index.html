@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperMercado Plus - Acceso</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/adicional.css">
+</head>
+<body>
+    <div class="contenedor-login">
+        <div class="presentacion">
+            <h1>SuperMercado Plus</h1>
+            <p>Sistema de gestión de inventario y ventas</p>
+            <p>Proyecto final - API REST</p>
+        </div>
+        <div class="formulario-login">
+            <h2 id="titulo-formulario">Iniciar sesión</h2>
+            <form id="formulario-login" novalidate>
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" placeholder="Ingresa tu correo">
+                <p class="error-campo" id="error-correo"></p>
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" placeholder="Ingresa tu contraseña">
+                <p class="error-campo" id="error-contrasena"></p>
+                <p id="mensaje-error" role="alert"></p>
+                <p id="mensaje-exito" role="status"></p>
+                <button type="submit" id="boton-enviar">Ingresar al sistema</button>
+            </form>
+            <button type="button" id="cambiar-modo" class="boton-enlace">¿No tienes cuenta? Registrarse</button>
+        </div>
+    </div>
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/services/auth.service.js"></script>
+    <script src="js/pages/login.js"></script>
+</body>
+</html>
